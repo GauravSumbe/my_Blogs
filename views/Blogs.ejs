@@ -1,0 +1,20 @@
+<%- include("navbar.ejs") %>
+
+<div style="display:flex; flex-wrap:wrap;">
+
+    <% for (var i = 0; i < blog.length; i++) { %>
+
+        <div class="card m-5" style="width: 18rem;">
+            <img src="/<%= blog[i].blog_image %>" class="card-img-top" alt="blog image">
+            <div class="card-body">
+                <h5 class="card-title"><%= blog[i].blog_title %></h5>
+                <p class="card-text"><%= blog[i].blog_detail.slice(0, 60) %>...</p>
+                <a href="/blog_details/<%= blog[i].blog_id %>" class="btn btn-primary">Read Blog</a>
+            </div>
+        </div>
+
+    <% } %>
+
+</div>
+
+<%- include("footer.ejs") %>

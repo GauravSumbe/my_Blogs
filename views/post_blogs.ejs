@@ -1,0 +1,62 @@
+<%- include("navbar.ejs") %>
+
+<div style="width:80%; max-width:800px; margin:50px auto; background:#fff; padding:30px; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,0.08);">
+    <h3 class="text-center mb-4">📝 Add New Blog Post</h3>
+
+    <form action="/save_blog" method="post" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label for="blogTitle" class="form-label">Blog Title</label>
+        <input type="text" class="form-control" id="blogTitle" name="blog_title" placeholder="Enter blog title" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="blogImage" class="form-label">Blog Image</label>
+        <input type="file" class="form-control" id="blogImage" name="blog_image" accept="image/*" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="blogDetail" class="form-label">Blog Details</label>
+        <textarea class="form-control" id="blogDetail" name="blog_detail" rows="6" placeholder="Write your blog content..." required></textarea>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="blogDate" class="form-label">Blog Date</label>
+          <input type="date" class="form-control" id="blogDate" name="blog_date" required>
+        </div>
+        <div class="col-md-6">
+          <label for="blogTime" class="form-label">Blog Time</label>
+          <input type="time" class="form-control" id="blogTime" name="blog_time" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="blogKeywords" class="form-label">Blog Keywords</label>
+        <input type="text" class="form-control" id="blogKeywords" name="blog_keywords" placeholder="e.g. technology, design, health" required>
+        <div class="form-text">Separate keywords with commas.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="blogPostBy" class="form-label">Posted By</label>
+        <input type="text" class="form-control" id="blogPostBy" name="blog_post_by" placeholder="Author name" required>
+      </div>
+
+      <div class="text-center">
+         <button type="submit" class="btn btn-primary px-5">Publish Blog</button> 
+      </div>
+    </form>
+</div>
+
+<%- include("footer.ejs") %>
+
+<!-- CREATE TABLE blog (
+    blog_id INT AUTO_INCREMENT PRIMARY KEY,
+    blog_title VARCHAR(255) NOT NULL,
+    blog_image VARCHAR(255),
+    blog_detail TEXT,
+    blog_data TEXT,
+    blog_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    blog_keywords VARCHAR(255),
+    blog_post_by VARCHAR(100)
+); -->
+

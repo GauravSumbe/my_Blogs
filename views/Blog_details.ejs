@@ -1,0 +1,125 @@
+<%- include("navbar.ejs") %>
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= blog.blog_title %> | My Blog</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: "Poppins", sans-serif;
+    }
+    .blog-container {
+      max-width: 900px;
+      margin: 60px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+    .blog-header {
+      position: relative;
+    }
+    .blog-header img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+    }
+    .blog-title {
+      position: absolute;
+      bottom: 20px;
+      left: 30px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+    .blog-meta {
+      color: #6c757d;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    .blog-content {
+      padding: 30px;
+      line-height: 1.8;
+      color: #333;
+    }
+    .blog-keywords {
+      background: #f1f3f5;
+      padding: 10px 20px;
+      border-radius: 8px;
+      margin-top: 25px;
+    }
+    .keyword {
+      display: inline-block;
+      background: #0d6efd;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      margin: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="blog-container">
+
+      <!-- Blog Image and Title -->
+      <div class="blog-header">
+        <img src="/<%= blog.blog_image %>" alt="Blog Image">
+        <h1 class="blog-title"><%= blog.blog_title %></h1>
+      </div>
+
+      <!-- Blog Content -->
+      <div class="blog-content">
+        
+        <!-- Meta Info -->
+        <div class="blog-meta mb-3">
+          <% 
+            const dateObj = new Date(blog.blog_time);
+            const blogDate = dateObj.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+            const blogTime = dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          %>
+          <p>📅 <strong><%= blogDate %></strong> &nbsp; | &nbsp; 🕒 <strong><%= blogTime %></strong> &nbsp; | &nbsp; ✍️ <strong><%= blog.blog_post_by %></strong></p>
+        </div>
+
+        <!-- Blog Short Detail -->
+        <p class="lead"><%= blog.blog_detail %></p>
+
+        <!-- Blog Main Data -->
+        <p><%= blog.blog_data %></p>
+
+        <!-- Keywords -->
+        <div class="blog-keywords">
+          <strong>Keywords:</strong>
+          <% blog.blog_keywords.split(',').forEach(function(keyword){ %>
+            <span class="keyword"><%= keyword.trim() %></span>
+          <% }) %>
+        </div>
+
+        <div class="mt-4 text-center">
+          <a href="/" class="btn btn-outline-primary">← Back to Blogs</a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
+
+ <br>
+ <br>
+ <br>
+ <br>
+ <br>
+ <br>
